@@ -1,0 +1,22 @@
+[package]
+name = "vault-node"
+description = "Combined Vault node daemon running gRPC services"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+tokio.workspace = true
+tokio-stream.workspace = true
+tonic.workspace = true
+tonic-health.workspace = true
+tracing.workspace = true
+vault-api.workspace = true
+vault-core.workspace = true
+
+[dev-dependencies]
+tonic-health.workspace = true

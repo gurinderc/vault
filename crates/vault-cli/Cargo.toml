@@ -1,0 +1,18 @@
+[package]
+name = "vault-cli"
+description = "Command-line client for operating and probing Vault nodes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+clap.workspace = true
+tokio.workspace = true
+tonic.workspace = true
+tonic-health.workspace = true
+vault-api.workspace = true
+vault-core.workspace = true

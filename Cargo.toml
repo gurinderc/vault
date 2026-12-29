@@ -3,6 +3,8 @@ resolver = "2"
 members = [
     "crates/vault-core",
     "crates/vault-api",
+    "crates/vault-node",
+    "crates/vault-cli",
 ]
 
 [workspace.package]
@@ -22,12 +24,15 @@ expect_used = "deny"
 
 [workspace.dependencies]
 vault-core = { path = "crates/vault-core" }
+vault-api = { path = "crates/vault-api" }
 
+clap = { version = "4.5", features = ["derive", "env"] }
 prost = "0.14"
 protox = "0.10"
 serde = { version = "1.0", features = ["derive"] }
 thiserror = "2.0"
 tokio = { version = "1.45", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-stream = { version = "0.1", features = ["net"] }
 tonic = "0.14"
 tonic-health = "0.14"
 tonic-prost = "0.14"
