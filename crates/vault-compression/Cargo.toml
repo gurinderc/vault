@@ -1,0 +1,15 @@
+[package]
+name = "vault-compression"
+description = "Zstandard compression and verified decompression with size limits for Vault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+vault-core.workspace = true
+vault-hashing.workspace = true
+zstd.workspace = true

@@ -2,6 +2,10 @@
 resolver = "2"
 members = [
     "crates/vault-core",
+    "crates/vault-hashing",
+    "crates/vault-chunking",
+    "crates/vault-compression",
+    "crates/vault-storage",
     "crates/vault-api",
     "crates/vault-node",
     "crates/vault-cli",
@@ -24,9 +28,15 @@ expect_used = "deny"
 
 [workspace.dependencies]
 vault-core = { path = "crates/vault-core" }
+vault-hashing = { path = "crates/vault-hashing" }
+vault-chunking = { path = "crates/vault-chunking" }
+vault-compression = { path = "crates/vault-compression" }
 vault-api = { path = "crates/vault-api" }
 
+async-trait = "0.1"
+blake3 = "1.8"
 clap = { version = "4.5", features = ["derive", "env"] }
+fastcdc = "5.0"
 prost = "0.14"
 protox = "0.10"
 serde = { version = "1.0", features = ["derive"] }
@@ -41,3 +51,4 @@ tonic-prost-build = "0.14"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
 uuid = { version = "1.16", features = ["v4", "serde"] }
+zstd = "0.14.6"
