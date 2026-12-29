@@ -1,0 +1,12 @@
+# Native single-node etcd configuration for local Phase 1 development.
+# Do NOT use this single-node configuration for production or HA tests.
+name: vault-dev-1
+data-dir: ./data/etcd/vault-dev-1
+listen-peer-urls: http://127.0.0.1:2380
+listen-client-urls: http://127.0.0.1:2379
+initial-advertise-peer-urls: http://127.0.0.1:2380
+advertise-client-urls: http://127.0.0.1:2379
+initial-cluster: vault-dev-1=http://127.0.0.1:2380
+initial-cluster-token: vault-local-dev
+initial-cluster-state: new
+log-level: info
