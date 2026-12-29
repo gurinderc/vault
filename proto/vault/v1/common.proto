@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package vault.v1;
+
+// Stable identifier for a Vault cluster node.
+message NodeId {
+  string value = 1;
+}
+
+// Traceable identifier for a long-running Vault operation.
+message OperationId {
+  string value = 1;
+}
+
+// Machine-readable error detail attached to gRPC error responses.
+message ErrorDetail {
+  string code = 1;
+  string message = 2;
+  OperationId operation_id = 3;
+}

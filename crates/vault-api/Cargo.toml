@@ -1,0 +1,25 @@
+[package]
+name = "vault-api"
+description = "Shared protobuf definitions, gRPC server/client helpers, and health service for Vault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+prost.workspace = true
+tonic.workspace = true
+tonic-health.workspace = true
+tonic-prost.workspace = true
+tracing.workspace = true
+vault-core.workspace = true
+
+[build-dependencies]
+protox.workspace = true
+tonic-prost-build.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
