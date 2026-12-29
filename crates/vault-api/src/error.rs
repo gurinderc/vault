@@ -13,6 +13,9 @@ pub fn to_status(err: &VaultError) -> Status {
         ErrorCode::NotFound => Code::NotFound,
         ErrorCode::IoError => Code::Internal,
         ErrorCode::Unavailable => Code::Unavailable,
+        ErrorCode::IntegrityMismatch => Code::DataLoss,
+        ErrorCode::InvalidTransition => Code::FailedPrecondition,
+        ErrorCode::LimitExceeded => Code::ResourceExhausted,
         ErrorCode::Internal => Code::Internal,
     };
 

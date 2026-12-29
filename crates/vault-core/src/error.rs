@@ -18,6 +18,12 @@ pub enum ErrorCode {
     IoError,
     /// Network or RPC transport failed.
     Unavailable,
+    /// Cryptographic integrity verification failed.
+    IntegrityMismatch,
+    /// Invalid state machine transition requested.
+    InvalidTransition,
+    /// Configured resource or decompression size limit was exceeded.
+    LimitExceeded,
     /// Unexpected internal error.
     Internal,
 }
@@ -30,6 +36,9 @@ impl ErrorCode {
             Self::NotFound => "NOT_FOUND",
             Self::IoError => "IO_ERROR",
             Self::Unavailable => "UNAVAILABLE",
+            Self::IntegrityMismatch => "INTEGRITY_MISMATCH",
+            Self::InvalidTransition => "INVALID_TRANSITION",
+            Self::LimitExceeded => "LIMIT_EXCEEDED",
             Self::Internal => "INTERNAL",
         }
     }
@@ -60,6 +69,32 @@ pub enum VaultError {
     #[error("transport error: {0}")]
     Transport(String),
 
+    /// Content hash did not match expected cryptographic identity.
+    #[error("integrity mismatch: expected {expected}, actual {actual}")]
+    IntegrityMismatch {
+        /// Expected hex-encoded digest.
+        expected: String,
+        /// Actual computed hex-encoded digest.
+        actual: String,
+    },
+
+    /// Illegal lifecycle or operation state transition.
+    #[error("invalid state transition from {from} to {to}")]
+    InvalidTransition {
+        /// Previous state label.
+        from: String,
+        /// Rejected target state label.
+        to: String,
+    },
+
+    /// Payload exceeded a configured safety limit.
+    #[error("limit exceeded: {0}")]
+    LimitExceeded(String),
+
+    /// Compression or decompression failure.
+    #[error("compression error: {0}")]
+    Compression(String),
+
     /// Internal invariant or runtime failure.
     #[error("internal error: {0}")]
     Internal(String),
@@ -73,6 +108,10 @@ impl VaultError {
             Self::NotFound(_) => ErrorCode::NotFound,
             Self::Io(_) => ErrorCode::IoError,
             Self::Transport(_) => ErrorCode::Unavailable,
+            Self::IntegrityMismatch { .. } => ErrorCode::IntegrityMismatch,
+            Self::InvalidTransition { .. } => ErrorCode::InvalidTransition,
+            Self::LimitExceeded(_) => ErrorCode::LimitExceeded,
+            Self::Compression(_) => ErrorCode::Internal,
             Self::Internal(_) => ErrorCode::Internal,
         }
     }
