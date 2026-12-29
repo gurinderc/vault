@@ -1,0 +1,17 @@
+[package]
+name = "vault-core"
+description = "Core error handling, configuration, and structured telemetry conventions for Vault"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
